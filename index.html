@@ -42,7 +42,7 @@ window.open("https://wa.me/?text="+encodeURIComponent("WANI HISAB BACKUP\n\n"+al
 <div id="list" class="page" style="display:none"><div class="card"><h3 style="margin:0 0 8px">Sab Bill + Entries</h3><div id="allList"></div><button class="btn" style="background:#ef4444;margin-top:10px" onclick="if(confirm('Sab delete?')){localStorage.clear();location.reload()}">Sab Data Delete</button></div></div>
 
 <script>
-const FRUITS=["Aam","Kela","Anar","Seb","Santra","Angoor","Papita","Amrood","Tarbooz","Kharbooja","Mausambi","Nashpati","Aloo Bukhara","Kiwi","Ananas","Chiku"];
+const FRUITS=["Aam","Seb KD","Anar","Seb SAVA","Sab DLS","Angoor","Papita","Amrood","Kharbooja","Cherry","Aloo Bukhara","Kiwi")
 let bills=JSON.parse(localStorage.getItem('wani_bills')||'[]');
 let hisaab=JSON.parse(localStorage.getItem('wani_hisaab')||'[]');
 function show(id,btn){document.querySelectorAll('.page').forEach(p=>p.style.display='none');document.getElementById(id).style.display='block';document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');render()}
