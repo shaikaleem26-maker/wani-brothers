@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="hi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wani & Brothers Fruit Company</title>
+<style>
+*{box-sizing:border-box;font-family:system-ui}body{margin:0;background:#f6f8f3;color:#111}header{background:#14532d;color:#fff;padding:14px 16px;position:sticky;top:0}header h1{margin:0;font-size:20px}header p{margin:2px 0 0;opacity:.9;font-size:13px}
+.tabs{display:flex;gap:8px;padding:10px;background:#fff;position:sticky;top:62px;z-index:2}.tabs button{flex:1;padding:10px;border:1px solid #ddd;border-radius:10px;background:#f1f1f1;font-weight:700}.tabs button.active{background:#14532d;color:#fff}
+.card{background:#fff;margin:10px;border-radius:14px;padding:14px;box-shadow:0 1px 4px #0001}label{font-size:12px;font-weight:700;color:#555}input,select,textarea{width:100%;padding:10px;margin:4px 0 10px;border:1px solid #ddd;border-radius:9px;font-size:15px}.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}.btn{width:100%;padding:12px;border:0;border-radius:10px;background:#16a34a;color:#fff;font-weight:800;font-size:16px}.btn2{background:#0f766e}.small{font-size:12px;color:#666}.item{border:1px solid #eee;border-radius:10px;padding:10px;margin-bottom:8px}.flex{display:flex;justify-content:space-between;gap:8px}.badge{padding:4px 8px;border-radius:20px;font-size:11px;font-weight:800}.green{background:#dcfce7}.red{background:#fee2e2}.tot{background:#14532d;color:#fff;border-radius:12px;padding:12px;display:flex;justify-content:space-between}.del{color:red;background:none;border:0;font-weight:700}
+</style></head><body>
+<header><h1>🍎 Wani & Brothers Fruit Company</h1><p>Bill • Advance • Payment • Hisaab</p></header>
+<div class="tabs"><button class="active" onclick="show('bill',this)">🧾 Bill</button><button onclick="show('hisaab',this)">💰 Hisaab</button><button onclick="show('list',this)">📋 List</button></div>
+
+<div id="bill" class="page"><div class="card"><h3 style="margin:0 0 10px">Naya Bill Entry</h3>
+<label>Bill No.</label><input id="billNo" placeholder="Ex: 101">
+<div class="row"><div><label>Party Type</label><select id="ptype"><option>Buyer</option><option>Grower</option></select></div><div><label>Party Naam</label><input id="pname" placeholder="Naam likho"></div></div>
+<label>Date</label><input type="date" id="bdate">
+<div id="items"></div>
+<button class="btn" style="background:#eab308;color:#000" onclick="addItem()">+ Item Add Karo</button>
+<div class="row" style="margin-top:10px"><div><label>Commission %</label><input id="comm" type="number" value="0"></div><div><label>Advance (is bill me)</label><input id="adv" type="number" value="0"></div></div>
+<div class="tot"><span>Total Bill</span><b id="gtotal">₹0</b></div>
+<button class="btn" style="margin-top:10px" onclick="saveBill()">✅ Bill Save Karo</button>
+</div></div>
+
+<div id="hisaab" class="page" style="display:none"><div class="card"><h3 style="margin:0 0 10px">Advance / Payment Entry</h3>
+<div class="row"><div><label>Party Type</label><select id="htype"><option>Buyer</option><option>Grower</option></select></div><div><label>Party Naam</label><input id="hname" placeholder="Naam"></div></div>
+<label>Entry Type</label><select id="etype"><option>Advance Diya</option><option>Advance Liya</option><option>Payment Diya</option><option>Payment Liya</option></select>
+<div class="row"><div><label>Amount ₹</label><input id="hamt" type="number"></div><div><label>Date</label><input type="date" id="hdate"></div></div>
+<label>Bill No. (agar ho)</label><input id="hbill" placeholder="Ex: 101">
+<label>Note</label><input id="hnote" placeholder="Cash / UPI / Note">
+<button class="btn btn2" onclick="saveHisaab()">💰 Entry Save Karo</button>
+</div>
+<div class="card"><h3 style="margin:0 0 8px">Party Hisaab Dekho</h3><input id="searchParty" placeholder="Naam likh ke search karo..." oninput="render()">
+<div id="partySummary"></div></div></div>
+
+<div id="list" class="page" style="display:none"><div class="card"><h3 style="margin:0 0 8px">Sab Bill + Entries</h3><div id="allList"></div><button class="btn" style="background:#ef4444;margin-top:10px" onclick="if(confirm('Sab delete?')){localStorage.clear();location.reload()}">Sab Data Delete</button></div></div>
+
+<script>
+const FRUITS=["Aam","Kela","Anar","Seb","Santra","Angoor","Papita","Amrood","Tarbooz","Kharbooja","Mausambi","Nashpati","Aloo Bukhara","Kiwi","Ananas","Chiku"];
+let bills=JSON.parse(localStorage.getItem('wani_bills')||'[]');
+let hisaab=JSON.parse(localStorage.getItem('wani_hisaab')||'[]');
+function show(id,btn){document.querySelectorAll('.page').forEach(p=>p.style.display='none');document.getElementById(id).style.display='block';document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');render()}
+function addItem(){let d=document.createElement('div');d.className='item';d.innerHTML=`<div class="flex"><b>Item</b><button class="del" onclick="this.parentElement.parentElement.remove();calc()">X</button></div><label>Fruit</label><select class="fname">${FRUITS.map(f=>`<option>${f}</option>`).join('')}<option>Other</option></select><div class="row"><div><label>Box / Qty</label><input class="qty" type="number" value="1" oninput="calc()"></div><div><label>Rate ₹</label><input class="rate" type="number" value="0" oninput="calc()"></div></div><div class="small">Item Total: <b class="itot">₹0</b></div>`;document.getElementById('items').appendChild(d);calc()}
+function calc(){let t=0;document.querySelectorAll('#items .item').forEach(it=>{let q=+it.querySelector('.qty').value||0,r=+it.querySelector('.rate').value||0;let s=q*r;t+=s;it.querySelector('.itot').textContent='₹'+s});let comm=+document.getElementById('comm').value||0,adv=+document.getElementById('adv').value||0;let net=t+ (t*comm/100)-adv;document.getElementById('gtotal').textContent='₹'+net;return {t,net}}
+function saveBill(){let c=calc();let items=[];document.querySelectorAll('#items .item').forEach(it=>items.push({name:it.querySelector('.fname').value,qty:it.querySelector('.qty').value,rate:it.querySelector('.rate').value}));if(!document.getElementById('billNo').value||!document.getElementById('pname').value||!items.length)return alert('Bill No, Party Naam aur Item bharo');bills.unshift({bill:document.getElementById('billNo').value,ptype:document.getElementById('ptype').value,name:document.getElementById('pname').value,date:document.getElementById('bdate').value,items,total:c.net});localStorage.setItem('wani_bills',JSON.stringify(bills));alert('Bill Save Ho Gaya!');render()}
+function saveHisaab(){if(!document.getElementById('hname').value||!document.getElementById('hamt').value)return alert('Naam aur Amount bharo');hisaab.unshift({type:document.getElementById('htype').value,name:document.getElementById('hname').value,etype:document.getElementById('etype').value,amt:+document.getElementById('hamt').value,date:document.getElementById('hdate').value,bill:document.getElementById('hbill').value,note:document.getElementById('hnote').value});localStorage.setItem('wani_hisaab',JSON.stringify(hisaab));alert('Entry Save Ho Gayi!');render()}
+function render(){let q=(document.getElementById('searchParty').value||'').toLowerCase();
+let html='';let names=[...new Set([...bills.map(b=>b.name),...hisaab.map(h=>h.name)])].filter(n=>n.toLowerCase().includes(q));
+names.forEach(n=>{let bt=bills.filter(b=>b.name===n).reduce((s,b)=>s+b.total,0);let gave=hisaab.filter(h=>h.name===n&&(h.etype.includes('Diya'))).reduce((s,h)=>s+h.amt,0);let took=hisaab.filter(h=>h.name===n&&(h.etype.includes('Liya'))).reduce((s,h)=>s+h.amt,0);let bal=bt+gave-took;html+=`<div class="item"><div class="flex"><b>${n}</b><span class="badge ${bal>=0?'green':'red'}">${bal>=0?'Lena Hai ₹'+bal:'Dena Hai ₹'+Math.abs(bal)}</span></div><div class="small">Bill Total ₹${bt} • Diya ₹${gave} • Liya ₹${took}</div></div>`});
+document.getElementById('partySummary').innerHTML=html||'<p class="small">Koi party nahi mili</p>';
+let all='';bills.forEach((b,i)=>{all+=`<div class="item"><div class="flex"><b>Bill #${b.bill} - ${b.name} (${b.ptype})</b><b>₹${b.total}</b></div><div class="small">${b.date||''} • ${b.items.map(it=>it.name+' '+it.qty+'x₹'+it.rate).join(', ')}</div></div>`});
+hisaab.forEach(h=>{all+=`<div class="item"><div class="flex"><b>${h.etype} - ${h.name} (${h.type})</b><b>₹${h.amt}</b></div><div class="small">${h.date||''} ${h.bill?'• Bill #'+h.bill:''} ${h.note?'• '+h.note:''}</div></div>`});
+document.getElementById('allList').innerHTML=all||'<p class="small">Abhi koi entry nahi</p>';}
+document.getElementById('bdate').value=new Date().toISOString().slice(0,10);document.getElementById('hdate').value=new Date().toISOString().slice(0,10);
+addItem();addItem();render();
+</script></body></html>
