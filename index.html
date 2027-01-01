@@ -8,7 +8,15 @@
 </style></head><body>
 <header><h1>🍎 Wani & Brothers Fruit Company</h1><p>Bill • Advance • Payment • Hisaab</p></header>
 <div class="tabs"><button class="active" onclick="show('bill',this)">🧾 Bill</button><button onclick="show('hisaab',this)">💰 Hisaab</button><button onclick="show('list',this)">📋 List</button></div>
-
+<button onclick="backupAll()" style="width:100%;background:#25D366;color:#fff;padding:12px;border:0;border-radius:8px;font-size:16px;font-weight:bold;margin:10px 0">📤 Pura Data Backup - WhatsApp Pe Bhejo</button>
+<script>
+function backupAll(){
+let all = "";
+for(let i=0;i<localStorage.length;i++){let k=localStorage.key(i); all += k+": "+localStorage.getItem(k)+"\n\n";}
+if(!all) all="Koi Data Nahi Mila";
+window.open("https://wa.me/?text="+encodeURIComponent("WANI HISAB BACKUP\n\n"+all));
+}
+</script>
 <div id="bill" class="page"><div class="card"><h3 style="margin:0 0 10px">Naya Bill Entry</h3>
 <label>Bill No.</label><input id="billNo" placeholder="Ex: 101">
 <div class="row"><div><label>Party Type</label><select id="ptype"><option>Buyer</option><option>Grower</option></select></div><div><label>Party Naam</label><input id="pname" placeholder="Naam likho"></div></div>
