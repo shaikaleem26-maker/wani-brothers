@@ -54,7 +54,7 @@ function render(){let q=(document.getElementById('searchParty').value||'').toLow
 let html='';let names=[...new Set([...bills.map(b=>b.name),...hisaab.map(h=>h.name)])].filter(n=>n.toLowerCase().includes(q));
 names.forEach(n=>{let bt=bills.filter(b=>b.name===n).reduce((s,b)=>s+ +b.total,0);let gave=hisaab.filter(h=>h.name===n&&(h.etype.includes('Diya'))).reduce((s,h)=>s+ +h.amt,0);let took=hisaab.filter(h=>h.name===n&&(h.etype.includes('Liya'))).reduce((s,h)=>s+ +h.amt,0);let bal=bt-gave-took;html+=`<div class="item"><div class="flex"><b>${n}</b><span class="badge ${bal>=0?'green':'red'}">${bal>=0?'Lena Hai ₹'+bal:'Dena Hai ₹'+Math.abs(bal)}</span></div><div class="small">Bill Total ₹${bt} • Diya ₹${gave} • Liya ₹${took}</div></div>`});
 document.getElementById('partySummary').innerHTML=html||'<p class="small">Koi party nahi mili</p>';
-let msg=encodeURIComponent(`Wani Brothers Fruit Company\nBill No ${b.bill} - ${b.name}\nItems: ${b.items.map(it=>it.name+' '+it.qty+'x'+it.rate).join(', ')}\nGross Rs ${g}\nAdvance Rs ${b.adv||0}\nPaid Rs ${paid}\nBalance Rs ${net}`);
+let msg=encodeURIComponent("Wani Brothers Fruit Company\nBill No "+b.bill+" - "+b.name+"\nGross Rs "+g+"\nAdvance Rs "+(b.adv||0)+"\nPaid Rs "+paid+"\nBalance Rs "+net);
 hisaab.forEach(h=>{all+=`<div class="item"><div class="flex"><b>${h.etype} - ${h.name} (${h.type})</b><b>₹${h.amt}</b></div><div class="small">${h.date||''} ${h.bill?'• Bill #'+h.bill:''} ${h.note?'• '+h.note:''}</div></div>`});
 document.getElementById('allList').innerHTML=all||'<p class="small">Abhi koi entry nahi</p>';}
 document.getElementById('bdate').value=new Date().toISOString().slice(0,10);document.getElementById('hdate').value=new Date().toISOString().slice(0,10);
