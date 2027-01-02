@@ -58,5 +58,10 @@ let all='<h3>🛒 Buyer Bills</h3>';bills.filter(b=>b.ptype=='Buyer').forEach((b
 let all+='<h3>🌱 Grower Bills</h3>';bills.filter(b=>b.ptype=='Grower').forEach((b,i)=>{let g=b.items.reduce((s,it)=>s+(+it.qty*+it.rate),0);let ph=hisaab.filter(h=>h.bill==b.bill);let paid=ph.reduce((s,h)=>s+ +h.amt,0);let pd=ph.length?ph[0].date:'';let net=b.total-paid;let msg=`Wani Brothers Fruit Company\nBill #${b.bill} - ${b.name}\nGross: Rs ${b.total}\nPaid: Rs ${paid}\nBalance: Rs ${net}`;all+=`<div class="item"><div class="flex"><b>Bill #${b.bill} - ${b.name} (${b.ptype})</b><b>₹${net}</b></div><div class="small">${b.date||''} • ${b.items.map(it=>it.name+' '+it.qty+'x₹'+it.rate).join(', ')}</div><div class="small">Total ₹${g} ${b.adv?'• Advance ₹'+b.adv:''} ${b.comm?'• Comm '+b.comm+'%':''} ${paid?'• Paid ₹'+paid+' on '+pd:''} • Net balance ₹${net}</div><a href="https://wa.me/?text=${encodeURIComponent(msg)}" target="_blank" style="display:block;background:#25D366;color:white;text-align:center;padding:6px;border-radius:6px;margin-top:6px;text-decoration:none;font-weight:bold;">📤 WhatsApp Pe Bhejo</a></div>`});
 document.getElementById('allList').innerHTML=all||'<p class="small">Abhi koi entry nahi</p>';}
 document.getElementById('bdate').value=new Date().toISOString().slice(0,10);document.getElementById('hdate').value=new Date().toISOString().slice(0,10);
-addItem();addItem();render();
+function addItem(){
+let d=document.createElement('div');
+d.className='item';
+d.innerHTML='<input class="fname" placeholder="Item Naam"><input type="number" class="qty" placeholder="Qty" oninput="calc()"><input type="number" class="rate" placeholder="Rate" oninput="calc()"><span class="itot">₹0</span><button onclick="this.parentElement.remove();calc()">✕</button>';
+document.getElementById('items').appendChild(d);
+}
 </script></body></html>
